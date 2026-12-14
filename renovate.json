@@ -6,6 +6,8 @@
     "helpers:pinGitHubActionDigests"
   ],
 
+  "minimumReleaseAge": "7 days",
+
   "rebaseWhen": "behind-base-branch",
 
   "enabledManagers": [

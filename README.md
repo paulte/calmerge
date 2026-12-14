@@ -20,7 +20,7 @@ The project is structured as follows:
 - **This repository** https://github.com/paulte/calmerge/ contains the reusable application. You will not need to reference or clone this repo
 - **Your repository** cloned from https://github.com/paulte/calmerge.exampleprivaterepo. Your repo contains your private configuration of the calendars to merge along with the final merged ics output file.
 
-The public example rebuilds its demo calendar weekly. For your private configuration repository, set the rebuild schedule after cloning. A six-hour refresh is a good starting point; adjust it to how fresh you need the merged feed to be. Builds update `calendars/merged.ics` only when calendar events change, not when only retrieval timestamps change.
+The public example’s workflow is scheduled weekly, but it does not publish a live calendar. The build runs only after a clone supplies its own `calendars.yaml`. For your private configuration repository, set the rebuild schedule after cloning. A six-hour refresh is a good starting point; adjust it to how fresh you need the merged feed to be. Builds update `calendars/merged.ics` only when calendar events change, not when only retrieval timestamps change.
 
 ______________________________________________________________________
 

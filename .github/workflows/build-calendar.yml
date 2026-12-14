@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout configuration
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
 
       - name: Check configuration exists
         id: config
@@ -45,6 +47,7 @@ jobs:
         if: steps.config.outputs.configured == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           repository: paulte/calmerge
           path: .calmerge
 

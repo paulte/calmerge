@@ -20,7 +20,7 @@ The project is structured as follows:
 - **This repository** https://github.com/paulte/calmerge/ contains the reusable application. You will not need to reference or clone this repo
 - **Your repository** cloned from https://github.com/paulte/calmerge.exampleprivaterepo. Your repo contains your private configuration of the calendars to merge along with the final merged ics output file.
 
-Note, the private config repo will update and merge all calendars every 6 hours, updating the primary `calendars/merged.ics` file in github only if calendar events change. It will not persist a new version if only the retrieval timestamps change.
+The public example’s workflow is scheduled weekly, but it does not publish a live calendar. The build runs only after a clone supplies its own `calendars.yaml`. For your private configuration repository, set the rebuild schedule after cloning. A six-hour refresh is a good starting point; adjust it to how fresh you need the merged feed to be. Builds update `calendars/merged.ics` only when calendar events change, not when only retrieval timestamps change.
 
 ______________________________________________________________________
 
@@ -42,12 +42,14 @@ git remote set-url origin git@github.com:${GITHUBACCOUNT}/calmerge.config
 git push
 ```
 
+In your private clone, edit `on.schedule` in `.github/workflows/build.yaml`. For a six-hour refresh, use `cron: '0 */6 * * *'` (UTC). Stage that workflow change along with your calendar configuration below.
+
 Copy the example calendar to the main configuration, update to include the ics URLs you wish to merge and then push back to github:
 
 ```bash
 cp calendars.example.yaml calendars.yaml
 # edit calendars.yaml to include the various calendars you wish to merge
-git add calendars.yaml
+git add calendars.yaml .github/workflows/build.yaml
 pre-commit init
 make check
 git commit -m"initial configuration"

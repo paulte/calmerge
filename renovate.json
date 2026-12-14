@@ -6,6 +6,8 @@
     "helpers:pinGitHubActionDigests"
   ],
 
+  "minimumReleaseAge": "7 days",
+
   "rebaseWhen": "behind-base-branch",
 
   "enabledManagers": [
@@ -38,6 +40,25 @@
       "addLabels": [
         "automerge"
       ]
+    },
+    {
+      "description": "Group related non-major Ruff tooling updates",
+      "matchManagers": [
+        "pep621",
+        "pip_requirements",
+        "pip-compile",
+        "pre-commit"
+      ],
+      "matchPackageNames": [
+        "ruff",
+        "astral-sh/ruff-pre-commit"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Ruff tooling",
+      "groupSlug": "ruff-tooling"
     }
   ]
 }

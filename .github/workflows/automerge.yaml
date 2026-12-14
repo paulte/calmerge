@@ -29,4 +29,6 @@ jobs:
         name: automerge
         uses: paulte/automerge-action@c8ea65289afcd1b1cb766f3db18ba1bf6ee4e498 # main
         env:
+          # Renovate already refreshes dependency branches; a second bot write can hold CI for approval.
+          UPDATE_LABELS: "automerge,!dependencies"
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
